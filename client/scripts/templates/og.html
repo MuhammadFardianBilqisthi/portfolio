@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;background:#09090b;color:#fafafa;font-family:'IBM Plex Sans',sans-serif;overflow:hidden}
+.wrap{padding:84px 96px;height:100%;display:flex;flex-direction:column;border-left:14px solid #c9431a}
+.badge{display:inline-flex;align-items:center;gap:12px;font-family:'IBM Plex Mono';font-size:22px;color:#d4d4d8;align-self:flex-start;border:1px solid #27272a;border-radius:999px;padding:8px 20px}
+.dot{width:12px;height:12px;border-radius:50%;background:#10b981}
+h1{font-family:'Bricolage Grotesque';font-weight:800;font-size:104px;line-height:.95;letter-spacing:-.03em;margin-top:44px}
+.role{font-family:'Bricolage Grotesque';font-size:44px;font-weight:600;color:#ff8357;margin-top:20px}
+.term{margin-top:auto;font-family:'IBM Plex Mono';font-size:24px;color:#a1a1aa}
+.term b{color:#ff8357;font-weight:500}.term i{font-style:normal;color:#34d399}
+</style></head><body>
+<div class="wrap"><div class="badge"><span class="dot"></span><span id="availability"></span></div>
+<h1 id="name"></h1><div class="role" id="role"></div>
+<div class="term"><b>$</b> curl /projects &nbsp;→&nbsp; <i>200 OK</i> · React · Node.js · Express · PostgreSQL</div></div>
+<script>const q=new URLSearchParams(location.search);document.getElementById('name').textContent=q.get('name');document.getElementById('role').textContent=q.get('role');document.getElementById('availability').textContent=q.get('availability');</script>
+</body></html>

@@ -1,0 +1,8 @@
+node_modules/
+.env
+dist/
+.DS_Store
+*.log
+
+# Dokumen pribadi (CV sumber berisi nomor HP); versi publik ada di client/public/cv.pdf
+*.docx
