@@ -49,8 +49,8 @@ export default function ProjectDetailPage() {
   }, [id]);
 
   useEffect(() => {
-    if (project) document.title = `${project.title} — Case Study | ${profile.name}`;
-    else if (error) document.title = `${error.status === 404 ? 'Project not found' : 'Failed to load project'} | ${profile.name}`;
+    if (project) document.title = `${project.title} — Case Study | ${profile.siteTitle}`;
+    else if (error) document.title = `${error.status === 404 ? 'Project not found' : 'Failed to load project'} | ${profile.siteTitle}`;
   }, [project, error]);
 
   const caseStudy = CASE_STUDY_SECTIONS.filter((section) => project?.[section.key]);

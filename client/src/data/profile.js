@@ -2,6 +2,7 @@
 export const profile = {
   name: 'M. Fardian Bilqisthi',
   shortName: 'F',
+  siteTitle: 'sofarsogood', // judul di tab browser
   greeting: "Hello, I'm Fardian", // judul besar di Hero
   initials: 'MF',
   role: 'Full Stack JavaScript Developer',

@@ -14,7 +14,7 @@ export default function HomePage() {
   const skills = useFetch('/skills');
 
   useEffect(() => {
-    document.title = `${profile.name} — ${profile.role}`;
+    document.title = profile.siteTitle;
   }, []);
 
   // React Router tidak menggulir ke #section secara otomatis, jadi dilakukan di sini

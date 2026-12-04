@@ -12,6 +12,7 @@ function profileMetaPlugin(siteUrl) {
   const values = {
     PROFILE_NAME: profile.name,
     PROFILE_ROLE: profile.role,
+    PROFILE_SITE_TITLE: profile.siteTitle,
     PROFILE_PITCH: profile.pitch,
     SITE_URL: siteUrl.replace(/\/$/, ''),
   };
