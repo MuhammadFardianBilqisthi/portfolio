@@ -2,11 +2,10 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
 import { profile } from '../data/profile';
 import { useFetch } from '../hooks/useFetch';
-import Reveal from '../components/Reveal';
 import Skeleton from '../components/Skeleton';
 import StateMessage from '../components/StateMessage';
 import TechBadge from '../components/TechBadge';
-import { ArrowLeftIcon, ArrowUpRightIcon, GithubIcon } from '../components/Icons';
+import { ArrowLeftIcon, GithubIcon } from '../components/Icons';
 
 const CASE_STUDY_SECTIONS = [
   { key: 'problem', label: 'Problem' },
@@ -81,7 +80,7 @@ export default function ProjectDetailPage() {
           <div className="mt-8 flex flex-wrap gap-3">
             {project.demoUrl && (
               <a href={project.demoUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
-                View demo <ArrowUpRightIcon className="size-4" />
+                View demo
               </a>
             )}
             {project.repoUrl && (
@@ -104,34 +103,34 @@ export default function ProjectDetailPage() {
         )}
 
         {project.description && (
-          <Reveal className="mt-14 max-w-3xl text-lg leading-relaxed">
+          <div className="mt-14 max-w-3xl text-lg leading-relaxed">
             <p>{project.description}</p>
-          </Reveal>
+          </div>
         )}
 
         {caseStudy.length > 0 && (
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             {caseStudy.map((section, index) => (
-              <Reveal key={section.key} delay={index * 0.06} className="card p-6 md:p-8">
+              <div key={section.key} className="card p-6 md:p-8">
                 <p className="font-heading text-sm font-bold text-accent-600 dark:text-accent-400">
                   {String(index + 1).padStart(2, '0')}
                 </p>
                 <h2 className="mt-2 text-2xl font-semibold">{section.label}</h2>
                 <p className="text-muted mt-3 leading-relaxed">{project[section.key]}</p>
-              </Reveal>
+              </div>
             ))}
           </div>
         )}
 
-        <Reveal className="card mt-14 flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center md:p-10">
+        <div className="card mt-14 flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center md:p-10">
           <div>
             <h2 className="text-2xl font-semibold">Interested in how I work?</h2>
             <p className="text-muted mt-1">I'm open to Full Stack JavaScript Developer roles and freelance projects.</p>
           </div>
           <Link to={{ pathname: '/', hash: '#contact' }} className="btn btn-primary shrink-0">
-            Contact me <ArrowUpRightIcon className="size-4" />
+            Contact me
           </Link>
-        </Reveal>
+        </div>
       </article>
     );
   }

@@ -3,7 +3,6 @@ import { profile } from '../../data/profile';
 import { api, fieldErrors } from '../../lib/api';
 import { useToast } from '../../context/ToastContext';
 import FormField from '../FormField';
-import Reveal from '../Reveal';
 import SectionHeading from '../SectionHeading';
 import SocialLinks from '../SocialLinks';
 import { MailIcon, SendIcon } from '../Icons';
@@ -82,11 +81,10 @@ export default function Contact() {
         <div>
           <SectionHeading
             id="contact-title"
-            eyebrow="Contact"
             title="Let's work together"
             description="Have an opening or want to discuss a project? Send a message, I usually reply within 24 hours."
           />
-          <Reveal>
+          <div>
             <a
               href={`mailto:${profile.email}`}
               className="group inline-flex items-center gap-3 text-lg font-medium"
@@ -97,10 +95,10 @@ export default function Contact() {
               <span className="underline-offset-4 group-hover:underline">{profile.email}</span>
             </a>
             <SocialLinks className="mt-6 -ml-2" />
-          </Reveal>
+          </div>
         </div>
 
-        <Reveal delay={0.1}>
+        <div>
           <form ref={formRef} onSubmit={handleSubmit} noValidate className="card space-y-5 p-6 shadow-sm md:p-8">
             <div className="grid gap-5 sm:grid-cols-2">
               <FormField
@@ -153,7 +151,7 @@ export default function Contact() {
               </button>
             </div>
           </form>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -1,11 +1,15 @@
 import { Link } from 'react-router';
 import { m } from 'framer-motion';
 import TechBadge from './TechBadge';
-import { ArrowUpRightIcon, GithubIcon } from './Icons';
+import { GithubIcon } from './Icons';
 
 // Satu proyek dalam satu baris lebar; posisi gambar bergantian kiri-kanan (reversed)
-export default function ProjectRow({ project, number, total, reversed }) {
+// Bagian awal kolom role, sebelum titik dua: misalnya "Fullstack Developer, solo project"
+const roleSummary = (role) => role?.split(':')[0].trim();
+
+export default function ProjectRow({ project, reversed }) {
   const caseStudyUrl = `/projects/${project.id}`;
+  const role = roleSummary(project.role);
 
   return (
     <m.li
@@ -39,9 +43,7 @@ export default function ProjectRow({ project, number, total, reversed }) {
       </Link>
 
       <div className="lg:col-span-5">
-        <p className="font-mono text-xs text-accent-600 dark:text-accent-400">
-          {String(number).padStart(2, '0')} / {String(total).padStart(2, '0')}
-        </p>
+        {role && <p className="text-sm font-medium text-accent-600 dark:text-accent-400">{role}</p>}
         <h3 className="mt-2 text-3xl font-bold text-balance md:text-4xl">
           <Link to={caseStudyUrl} className="transition hover:text-accent-600 dark:hover:text-accent-400">
             {project.title}
@@ -59,7 +61,7 @@ export default function ProjectRow({ project, number, total, reversed }) {
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <Link to={caseStudyUrl} className="btn btn-primary">
-            Read case study <ArrowUpRightIcon className="size-4" />
+            Read case study
           </Link>
           {project.demoUrl && (
             <a href={project.demoUrl} target="_blank" rel="noreferrer" className="btn btn-outline" aria-label={`Demo ${project.title}`}>

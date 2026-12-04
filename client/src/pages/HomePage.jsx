@@ -26,13 +26,9 @@ export default function HomePage() {
   return (
     <>
       <Hero projects={projects} />
-      <About
-        projectCount={projects.data?.length}
-        skillCount={skills.data?.length}
-        loading={projects.loading || skills.loading}
-      />
+      <About />
       <Projects projects={projects.data} loading={projects.loading} error={projects.error} onRetry={projects.retry} />
-      <Skills skills={skills.data} loading={skills.loading} error={skills.error} onRetry={skills.retry} />
+      <Skills skills={skills.data} projects={projects.data} loading={skills.loading || projects.loading} error={skills.error} onRetry={skills.retry} />
       <Contact />
     </>
   );

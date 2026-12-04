@@ -13,6 +13,7 @@ export const profile = {
   cvUrl: '/cv.pdf',
   cvFileName: 'CV_M_Fardian_Bilqisthi.pdf', // nama file saat diunduh
   photo: '/images/profile.webp',
+  photoAlt: 'A man in a white tank top listening to music on a bus at sunset', // deskripsi foto untuk pembaca layar
   openToWork: true,
   availability: 'Open to work', // teks badge di Hero dan gambar OG; tampil jika openToWork true
   about: [

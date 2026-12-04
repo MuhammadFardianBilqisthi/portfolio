@@ -4,7 +4,7 @@ import { profile } from '../../data/profile';
 import ApiTerminal from '../ApiTerminal';
 import HeroBackground from '../HeroBackground';
 import SocialLinks from '../SocialLinks';
-import { ArrowUpRightIcon, DownloadIcon, MapPinIcon } from '../Icons';
+import { DownloadIcon, MapPinIcon } from '../Icons';
 
 // Animasi masuk memakai CSS (bukan Framer Motion) agar teks Hero tampil secepat mungkin.
 // motion-safe: animasi dilewati jika pengguna memilih "kurangi gerakan" di OS.
@@ -46,7 +46,7 @@ export default function Hero({ projects }) {
 
           <div style={delay(4)} className={`${FADE_UP} mt-9 flex flex-col gap-3 sm:flex-row`}>
             <Link to={{ pathname: '/', hash: '#contact' }} className="btn btn-primary !px-7 !py-3.5 text-base">
-              Contact Me <ArrowUpRightIcon className="size-4" />
+              Contact me
             </Link>
             <a href={profile.cvUrl} download={profile.cvFileName} className="btn btn-outline !px-7 !py-3.5 text-base">
               <DownloadIcon className="size-4" /> Download CV

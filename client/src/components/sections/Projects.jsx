@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import ProjectRow from '../ProjectRow';
-import Reveal from '../Reveal';
 import SectionHeading from '../SectionHeading';
 import Skeleton from '../Skeleton';
 import StateMessage from '../StateMessage';
@@ -58,7 +57,6 @@ export default function Projects({ projects, loading, error, onRetry }) {
   } else {
     content = (
       <>
-        <Reveal>
           <div role="group" aria-label="Filter by technology" className="mb-14 flex flex-wrap gap-2">
             {techOptions.map((tech) => {
               const isActive = tech === activeTech;
@@ -86,7 +84,6 @@ export default function Projects({ projects, loading, error, onRetry }) {
               );
             })}
           </div>
-        </Reveal>
 
         <ul className="space-y-20 lg:space-y-28">
           <AnimatePresence mode="popLayout">
@@ -94,8 +91,6 @@ export default function Projects({ projects, loading, error, onRetry }) {
               <ProjectRow
                 key={project.id}
                 project={project}
-                number={index + 1}
-                total={visibleProjects.length}
                 reversed={index % 2 === 1}
               />
             ))}
@@ -110,7 +105,6 @@ export default function Projects({ projects, loading, error, onRetry }) {
       <div className="container-page">
         <SectionHeading
           id="projects-title"
-          eyebrow="Projects"
           title="Things I've built"
           description="Each project comes with a case study: the problem solved, the solution, my role, and the result."
         />
