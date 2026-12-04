@@ -63,7 +63,8 @@ export default function HeroBackground({ pointerTargetRef }) {
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <div ref={containerRef} className="absolute inset-0 opacity-35 dark:opacity-45" />
+      {/* Di HP Hero sangat tinggi (teks + terminal), jadi kanvas dibatasi setinggi layar pertama agar bentuknya tampil di atas, di belakang judul */}
+      <div ref={containerRef} className="absolute inset-x-0 top-0 h-[85svh] opacity-50 lg:inset-y-0 lg:h-auto lg:opacity-35 dark:opacity-60 dark:lg:opacity-45" />
       {/* Memudar di tepi bawah agar menyatu dengan section berikutnya */}
       <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent dark:from-zinc-950" />
     </div>
