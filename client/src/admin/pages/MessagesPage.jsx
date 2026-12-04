@@ -9,7 +9,7 @@ import ConfirmDialog from '../../components/ConfirmDialog';
 import StateMessage from '../../components/StateMessage';
 import { ReplyIcon, TrashIcon } from '../../components/Icons';
 
-const dateFormatter = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+const dateFormatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' });
 
 export default function MessagesPage() {
   const { request } = useAuth();
@@ -20,7 +20,7 @@ export default function MessagesPage() {
   const handleDelete = async () => {
     try {
       await request(`/messages/${deletingMessage.id}`, { method: 'DELETE' });
-      showToast('Pesan dihapus');
+      showToast('Message deleted');
       setDeletingMessage(null);
       reload();
     } catch (err) {
@@ -32,9 +32,9 @@ export default function MessagesPage() {
   if (loading) {
     content = <ListSkeleton rows={3} />;
   } else if (error) {
-    content = <StateMessage type="error" title="Pesan gagal dimuat" message={error.message} onRetry={reload} />;
+    content = <StateMessage type="error" title="Failed to load messages" message={error.message} onRetry={reload} />;
   } else if (messages.length === 0) {
-    content = <StateMessage title="Belum ada pesan" message="Pesan dari formulir kontak akan muncul di sini." />;
+    content = <StateMessage title="No messages yet" message="Messages from the contact form will appear here." />;
   } else {
     content = (
       <ul className="space-y-4">
@@ -60,14 +60,14 @@ export default function MessagesPage() {
               </div>
               <div className="flex">
                 <a
-                  href={`mailto:${message.email}?subject=${encodeURIComponent('Re: Pesan dari portofolio')}`}
-                  aria-label={`Balas ${message.name}`}
-                  title="Balas lewat email"
+                  href={`mailto:${message.email}?subject=${encodeURIComponent('Re: Message from portfolio')}`}
+                  aria-label={`Reply to ${message.name}`}
+                  title="Reply via email"
                   className="text-muted grid size-9 place-items-center rounded-full hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white"
                 >
                   <ReplyIcon className="size-4" />
                 </a>
-                <IconButton label={`Hapus pesan dari ${message.name}`} variant="danger" onClick={() => setDeletingMessage(message)}>
+                <IconButton label={`Delete message from ${message.name}`} variant="danger" onClick={() => setDeletingMessage(message)}>
                   <TrashIcon className="size-4" />
                 </IconButton>
               </div>
@@ -82,15 +82,15 @@ export default function MessagesPage() {
   return (
     <>
       <AdminPageHeader
-        title="Pesan masuk"
-        description={loading ? 'Memuat...' : `${messages.length} pesan dari formulir kontak, terbaru di atas.`}
+        title="Inbox"
+        description={loading ? 'Loading...' : `${messages.length} ${messages.length === 1 ? 'message' : 'messages'} from the contact form, newest first.`}
       />
       {content}
 
       <ConfirmDialog
         open={Boolean(deletingMessage)}
-        title="Hapus pesan?"
-        message={`Pesan dari ${deletingMessage?.name} akan dihapus permanen.`}
+        title="Delete message?"
+        message={`The message from ${deletingMessage?.name} will be permanently deleted.`}
         onConfirm={handleDelete}
         onClose={() => setDeletingMessage(null)}
       />

@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="flex items-center gap-2">
           <SocialLinks />
           <button type="button" onClick={() => window.scrollTo({ top: 0 })} className="btn btn-outline ml-2 !px-4 !py-2">
-            <ArrowUpIcon className="size-4" /> Ke atas
+            <ArrowUpIcon className="size-4" /> Back to top
           </button>
         </div>
       </div>

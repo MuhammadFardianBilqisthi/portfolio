@@ -44,11 +44,11 @@ export default function Navbar() {
         href="#main"
         className="sr-only rounded-md bg-accent-600 px-4 py-2 text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
       >
-        Lewati ke konten utama
+        Skip to main content
       </a>
 
-      <nav className="container-page flex h-16 items-center justify-between" aria-label="Navigasi utama">
-        <Link to="/" className="font-heading text-lg font-bold" aria-label={`${profile.name}, ke beranda`}>
+      <nav className="container-page flex h-16 items-center justify-between" aria-label="Main navigation">
+        <Link to="/" className="font-heading text-lg font-bold" aria-label={`${profile.name}, home`}>
           {profile.shortName}
           <span className="text-accent-600 dark:text-accent-400">.</span>
         </Link>
@@ -83,7 +83,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setIsMenuOpen((open) => !open)}
             className="grid size-10 place-items-center rounded-full border border-zinc-200 md:hidden dark:border-zinc-800"
-            aria-label={isMenuOpen ? 'Tutup menu' : 'Buka menu'}
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
           >
@@ -118,7 +118,7 @@ export default function Navbar() {
               ))}
               <li className="mt-2">
                 <a href={profile.cvUrl} download={profile.cvFileName} className="btn btn-primary w-full">
-                  <DownloadIcon className="size-4" /> Unduh CV
+                  <DownloadIcon className="size-4" /> Download CV
                 </a>
               </li>
             </ul>

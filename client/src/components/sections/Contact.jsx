@@ -14,15 +14,15 @@ const MAX_CONTENT = 2000;
 // Aturan sama dengan validasi di server (models/message.js)
 function validate(values) {
   const errors = {};
-  if (!values.name.trim()) errors.name = 'Nama wajib diisi';
-  else if (values.name.trim().length > 100) errors.name = 'Nama maksimal 100 karakter';
+  if (!values.name.trim()) errors.name = 'Name is required';
+  else if (values.name.trim().length > 100) errors.name = 'Name must be at most 100 characters';
 
-  if (!values.email.trim()) errors.email = 'Email wajib diisi';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Format email tidak valid';
+  if (!values.email.trim()) errors.email = 'Email is required';
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Invalid email format';
 
   const contentLength = values.content.trim().length;
-  if (contentLength < 10) errors.content = 'Pesan minimal 10 karakter';
-  else if (contentLength > MAX_CONTENT) errors.content = `Pesan maksimal ${MAX_CONTENT} karakter`;
+  if (contentLength < 10) errors.content = 'Message must be at least 10 characters';
+  else if (contentLength > MAX_CONTENT) errors.content = `Message must be at most ${MAX_CONTENT} characters`;
 
   return errors;
 }
@@ -61,7 +61,7 @@ export default function Contact() {
     setIsSending(true);
     try {
       await api('/messages', { method: 'POST', body: values });
-      showToast('Pesan terkirim. Terima kasih, saya akan segera membalas!');
+      showToast('Message sent. Thank you, I will get back to you soon!');
       setValues(EMPTY_FORM);
       setErrors({});
       setHasSubmitted(false);
@@ -82,9 +82,9 @@ export default function Contact() {
         <div>
           <SectionHeading
             id="contact-title"
-            eyebrow="Kontak"
-            title="Mari bekerja sama"
-            description="Punya lowongan atau ingin berdiskusi tentang proyek? Kirim pesan, biasanya saya membalas dalam 1×24 jam."
+            eyebrow="Contact"
+            title="Let's work together"
+            description="Have an opening or want to discuss a project? Send a message, I usually reply within 24 hours."
           />
           <Reveal>
             <a
@@ -104,13 +104,13 @@ export default function Contact() {
           <form ref={formRef} onSubmit={handleSubmit} noValidate className="card space-y-5 p-6 shadow-sm md:p-8">
             <div className="grid gap-5 sm:grid-cols-2">
               <FormField
-                label="Nama"
+                label="Name"
                 name="name"
                 value={values.name}
                 onChange={handleChange}
                 error={errors.name}
                 autoComplete="name"
-                placeholder="Nama kamu"
+                placeholder="Your name"
               />
               <FormField
                 label="Email"
@@ -120,34 +120,34 @@ export default function Contact() {
                 onChange={handleChange}
                 error={errors.email}
                 autoComplete="email"
-                placeholder="nama@perusahaan.com"
+                placeholder="name@company.com"
               />
             </div>
             <FormField
               as="textarea"
-              label="Pesan"
+              label="Message"
               name="content"
               rows={5}
               value={values.content}
               onChange={handleChange}
               error={errors.content}
               maxLength={MAX_CONTENT}
-              placeholder="Halo, saya tertarik dengan profil kamu untuk posisi..."
+              placeholder="Hi, I'm interested in your profile for the position of..."
               className="resize-y"
             />
             <div className="flex flex-col-reverse items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-muted text-xs">
-                {values.content.length}/{MAX_CONTENT} karakter
+                {values.content.length}/{MAX_CONTENT} characters
               </p>
               <button type="submit" disabled={isSending} className="btn btn-primary !px-7 !py-3">
                 {isSending ? (
                   <>
                     <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-                    Mengirim...
+                    Sending...
                   </>
                 ) : (
                   <>
-                    Kirim pesan <SendIcon className="size-4" />
+                    Send message <SendIcon className="size-4" />
                   </>
                 )}
               </button>

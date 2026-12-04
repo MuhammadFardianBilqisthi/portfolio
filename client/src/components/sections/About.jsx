@@ -34,14 +34,14 @@ function CountUp({ value, duration = 1200 }) {
 
 export default function About({ projectCount, skillCount, loading }) {
   const stats = [
-    { label: 'Proyek unggulan', value: projectCount },
-    { label: 'Teknologi yang digunakan', value: skillCount },
+    { label: 'Featured projects', value: projectCount },
+    { label: 'Technologies used', value: skillCount },
   ];
 
   return (
     <section id="about" aria-labelledby="about-title" className="py-20 md:py-28">
       <div className="container-page">
-        <SectionHeading id="about-title" eyebrow="Tentang saya" title="Dari Sistem Informasi ke Full Stack Developer" />
+        <SectionHeading id="about-title" eyebrow="About me" title="From Information Systems to Full Stack Developer" />
 
         <div className="grid items-start gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-16">
           <Reveal>
@@ -49,7 +49,7 @@ export default function About({ projectCount, skillCount, loading }) {
               <div aria-hidden="true" className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-accent-500/30 to-transparent blur-xl" />
               <img
                 src={profile.photo}
-                alt={`Foto ${profile.name}`}
+                alt={`Photo of ${profile.name}`}
                 width="480"
                 height="560"
                 loading="lazy"
@@ -69,7 +69,7 @@ export default function About({ projectCount, skillCount, loading }) {
             </Reveal>
 
             <Reveal delay={0.1} className="mt-8">
-              <h3 className="mb-3 text-sm font-semibold tracking-widest uppercase">Pendidikan</h3>
+              <h3 className="mb-3 text-sm font-semibold tracking-widest uppercase">Education</h3>
               <ul className="space-y-2">
                 {profile.education.map((education) => (
                   <li key={education.title} className="flex items-baseline gap-3">

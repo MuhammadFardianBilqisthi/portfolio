@@ -6,11 +6,12 @@ import SectionHeading from '../SectionHeading';
 import Skeleton from '../Skeleton';
 import StateMessage from '../StateMessage';
 
-const ALL = 'Semua';
+const ALL = 'All';
+const MAX_FILTERS = 5; // agar daftar filter tidak memenuhi layar HP
 
 function ProjectSkeletons() {
   return (
-    <ul className="space-y-20 lg:space-y-28" aria-label="Memuat proyek">
+    <ul className="space-y-20 lg:space-y-28" aria-label="Loading projects">
       {[1, 2].map((key) => (
         <li key={key} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
           <Skeleton className={`aspect-[16/10] rounded-2xl lg:col-span-7 ${key === 2 ? 'lg:order-2' : ''}`} />
@@ -35,9 +36,13 @@ function ProjectSkeletons() {
 export default function Projects({ projects, loading, error, onRetry }) {
   const [activeTech, setActiveTech] = useState(ALL);
 
+  // Hanya teknologi yang benar-benar menyaring (tidak dipakai semua proyek), yang paling sering dipakai lebih dulu
   const techOptions = useMemo(() => {
-    const allTech = (projects || []).flatMap((project) => project.techStack);
-    return [ALL, ...new Set(allTech)];
+    const list = projects || [];
+    const counts = new Map();
+    list.flatMap((project) => project.techStack).forEach((tech) => counts.set(tech, (counts.get(tech) || 0) + 1));
+    const useful = [...counts].filter(([, count]) => count < list.length).sort((a, b) => b[1] - a[1]); // sort stabil: urutan asli dipertahankan saat jumlahnya sama
+    return [ALL, ...useful.slice(0, MAX_FILTERS).map(([tech]) => tech)];
   }, [projects]);
 
   const visibleProjects =
@@ -47,14 +52,14 @@ export default function Projects({ projects, loading, error, onRetry }) {
   if (loading) {
     content = <ProjectSkeletons />;
   } else if (error) {
-    content = <StateMessage type="error" title="Proyek gagal dimuat" message={error.message} onRetry={onRetry} />;
+    content = <StateMessage type="error" title="Failed to load projects" message={error.message} onRetry={onRetry} />;
   } else if (projects.length === 0) {
-    content = <StateMessage title="Belum ada proyek" message="Proyek akan segera ditambahkan." />;
+    content = <StateMessage title="No projects yet" message="Projects will be added soon." />;
   } else {
     content = (
       <>
         <Reveal>
-          <div role="group" aria-label="Filter berdasarkan teknologi" className="mb-14 flex flex-wrap gap-2">
+          <div role="group" aria-label="Filter by technology" className="mb-14 flex flex-wrap gap-2">
             {techOptions.map((tech) => {
               const isActive = tech === activeTech;
               return (
@@ -105,9 +110,9 @@ export default function Projects({ projects, loading, error, onRetry }) {
       <div className="container-page">
         <SectionHeading
           id="projects-title"
-          eyebrow="Proyek"
-          title="Hal-hal yang sudah saya bangun"
-          description="Setiap proyek dilengkapi studi kasus: masalah yang diselesaikan, solusi, peran saya, dan hasilnya."
+          eyebrow="Projects"
+          title="Things I've built"
+          description="Each project comes with a case study: the problem solved, the solution, my role, and the result."
         />
         {content}
       </div>

@@ -5,16 +5,16 @@ module.exports = (sequelize) =>
     name: {
       type: DataTypes.STRING(100),
       allowNull: false,
-      validate: { notNull: { msg: 'Nama wajib diisi' }, notEmpty: { msg: 'Nama wajib diisi' } },
+      validate: { notNull: { msg: 'Name is required' }, notEmpty: { msg: 'Name is required' } },
     },
     email: {
       type: DataTypes.STRING,
       allowNull: false,
-      validate: { notNull: { msg: 'Email wajib diisi' }, isEmail: { msg: 'Format email tidak valid' } },
+      validate: { notNull: { msg: 'Email is required' }, isEmail: { msg: 'Invalid email format' } },
     },
     content: {
       type: DataTypes.TEXT,
       allowNull: false,
-      validate: { notNull: { msg: 'Pesan wajib diisi' }, len: { args: [10, 2000], msg: 'Pesan harus 10–2000 karakter' } },
+      validate: { notNull: { msg: 'Message is required' }, len: { args: [10, 2000], msg: 'Message must be 10–2000 characters' } },
     },
   });

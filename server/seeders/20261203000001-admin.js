@@ -7,7 +7,7 @@ module.exports = {
   async up(queryInterface) {
     const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
     if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
-      throw new Error('ADMIN_EMAIL dan ADMIN_PASSWORD wajib diisi di .env');
+      throw new Error('ADMIN_EMAIL and ADMIN_PASSWORD must be set in .env');
     }
     const now = new Date();
     await queryInterface.bulkInsert('Admins', [

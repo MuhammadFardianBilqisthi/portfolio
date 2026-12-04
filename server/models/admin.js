@@ -8,16 +8,16 @@ module.exports = (sequelize) => {
       email: {
         type: DataTypes.STRING,
         allowNull: false,
-        unique: { msg: 'Email sudah terdaftar' },
+        unique: { msg: 'Email is already registered' },
         set(value) {
           this.setDataValue('email', String(value).toLowerCase().trim());
         },
-        validate: { isEmail: { msg: 'Format email tidak valid' } },
+        validate: { isEmail: { msg: 'Invalid email format' } },
       },
       password: {
         type: DataTypes.STRING,
         allowNull: false,
-        validate: { len: { args: [8, 100], msg: 'Password minimal 8 karakter' } },
+        validate: { len: { args: [8, 100], msg: 'Password must be at least 8 characters' } },
       },
     },
     {

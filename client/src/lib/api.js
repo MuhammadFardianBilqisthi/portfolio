@@ -22,7 +22,7 @@ export async function api(path, { method = 'GET', body, token } = {}) {
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new ApiError('Tidak dapat terhubung ke server. Periksa koneksi internet kamu.', 0);
+    throw new ApiError('Unable to connect to the server. Please check your internet connection.', 0);
   }
 
   if (response.status === 204) return null;
@@ -30,7 +30,7 @@ export async function api(path, { method = 'GET', body, token } = {}) {
   const payload = await response.json().catch(() => null);
   if (!response.ok) {
     throw new ApiError(
-      payload?.error?.message || `Terjadi kesalahan (HTTP ${response.status}), coba lagi nanti.`,
+      payload?.error?.message || `Something went wrong (HTTP ${response.status}), please try again later.`,
       response.status,
       payload?.error?.details
     );

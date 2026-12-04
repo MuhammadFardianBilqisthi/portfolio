@@ -5,7 +5,7 @@ const rateLimit = require('../middlewares/rateLimit');
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 10,
-  message: 'Terlalu banyak percobaan login, coba lagi dalam 15 menit',
+  message: 'Too many login attempts, please try again in 15 minutes',
 });
 
 router.post('/login', loginLimiter, login);

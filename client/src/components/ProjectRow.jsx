@@ -49,7 +49,7 @@ export default function ProjectRow({ project, number, total, reversed }) {
         </h3>
         <p className="text-muted mt-4 text-lg leading-relaxed">{project.summary}</p>
 
-        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Teknologi">
+        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
           {project.techStack.map((tech) => (
             <li key={tech}>
               <TechBadge>{tech}</TechBadge>
@@ -59,7 +59,7 @@ export default function ProjectRow({ project, number, total, reversed }) {
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <Link to={caseStudyUrl} className="btn btn-primary">
-            Baca studi kasus <ArrowUpRightIcon className="size-4" />
+            Read case study <ArrowUpRightIcon className="size-4" />
           </Link>
           {project.demoUrl && (
             <a href={project.demoUrl} target="_blank" rel="noreferrer" className="btn btn-outline" aria-label={`Demo ${project.title}`}>
@@ -72,7 +72,7 @@ export default function ProjectRow({ project, number, total, reversed }) {
               target="_blank"
               rel="noreferrer"
               className="btn btn-outline !px-3"
-              aria-label={`Kode ${project.title} di GitHub`}
+              aria-label={`${project.title} source code on GitHub`}
             >
               <GithubIcon className="size-4" />
             </a>

@@ -27,7 +27,7 @@ export default function Modal({ open, onClose, title, children, size = 'max-w-2x
         <button
           type="button"
           onClick={onClose}
-          aria-label="Tutup"
+          aria-label="Close"
           className="text-muted grid size-9 place-items-center rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800"
         >
           <XIcon />

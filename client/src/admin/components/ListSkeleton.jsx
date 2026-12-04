@@ -2,7 +2,7 @@ import Skeleton from '../../components/Skeleton';
 
 export default function ListSkeleton({ rows = 4 }) {
   return (
-    <div className="space-y-3" aria-label="Memuat data">
+    <div className="space-y-3" aria-label="Loading data">
       {Array.from({ length: rows }, (_, index) => (
         <div key={index} className="card flex items-center gap-4 p-4">
           <Skeleton className="size-12 shrink-0 rounded-lg" />

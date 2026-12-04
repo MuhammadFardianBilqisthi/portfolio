@@ -5,15 +5,15 @@ import StateMessage from '../StateMessage';
 import SkillIcon from '../SkillIcon';
 
 const CATEGORIES = [
-  { key: 'frontend', label: 'Frontend', description: 'Antarmuka yang cepat dan responsif' },
-  { key: 'backend', label: 'Backend & Integrasi', description: 'API, autentikasi, AI, dan pembayaran' },
-  { key: 'database', label: 'Database', description: 'Pemodelan dan penyimpanan data' },
-  { key: 'tools', label: 'Tools & Deployment', description: 'Version control dan deploy ke server' },
+  { key: 'frontend', label: 'Frontend', description: 'Fast, responsive interfaces' },
+  { key: 'backend', label: 'Backend & Integrations', description: 'APIs, authentication, AI, and payments' },
+  { key: 'database', label: 'Database', description: 'Data modeling and storage' },
+  { key: 'tools', label: 'Tools & Deployment', description: 'Version control and server deployment' },
 ];
 
 function SkillSkeletons() {
   return (
-    <div className="grid gap-6 md:grid-cols-2" aria-label="Memuat skills">
+    <div className="grid gap-6 md:grid-cols-2" aria-label="Loading skills">
       {[1, 2, 3, 4].map((key) => (
         <div key={key} className="card space-y-4 p-6">
           <Skeleton className="h-6 w-32" />
@@ -33,9 +33,9 @@ export default function Skills({ skills, loading, error, onRetry }) {
   if (loading) {
     content = <SkillSkeletons />;
   } else if (error) {
-    content = <StateMessage type="error" title="Skills gagal dimuat" message={error.message} onRetry={onRetry} />;
+    content = <StateMessage type="error" title="Failed to load skills" message={error.message} onRetry={onRetry} />;
   } else if (skills.length === 0) {
-    content = <StateMessage title="Belum ada skills" />;
+    content = <StateMessage title="No skills yet" />;
   } else {
     const groups = CATEGORIES.map((category) => ({
       ...category,
@@ -71,8 +71,8 @@ export default function Skills({ skills, loading, error, onRetry }) {
         <SectionHeading
           id="skills-title"
           eyebrow="Skills"
-          title="Teknologi yang saya pakai"
-          description="Fokus pada ekosistem JavaScript, dari browser sampai database."
+          title="Technologies I use"
+          description="Focused on the JavaScript ecosystem, from the browser to the database."
         />
         {content}
       </div>

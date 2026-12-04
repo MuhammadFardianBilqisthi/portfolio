@@ -4,9 +4,9 @@ import ThemeToggle from '../components/ThemeToggle';
 import { ArrowUpRightIcon, FolderIcon, InboxIcon, LayersIcon, LogOutIcon } from '../components/Icons';
 
 const NAV_ITEMS = [
-  { to: '/admin/projects', label: 'Proyek', Icon: FolderIcon },
+  { to: '/admin/projects', label: 'Projects', Icon: FolderIcon },
   { to: '/admin/skills', label: 'Skills', Icon: LayersIcon },
-  { to: '/admin/messages', label: 'Pesan', Icon: InboxIcon },
+  { to: '/admin/messages', label: 'Messages', Icon: InboxIcon },
 ];
 
 export default function AdminLayout() {
@@ -21,13 +21,13 @@ export default function AdminLayout() {
           </Link>
           <div className="flex items-center gap-2 md:hidden">
             <ThemeToggle />
-            <button type="button" onClick={logout} className="btn btn-outline !px-3 !py-2" aria-label="Keluar">
+            <button type="button" onClick={logout} className="btn btn-outline !px-3 !py-2" aria-label="Log out">
               <LogOutIcon className="size-4" />
             </button>
           </div>
         </div>
 
-        <nav aria-label="Navigasi admin" className="px-3 pb-3 md:flex-1 md:pb-0">
+        <nav aria-label="Admin navigation" className="px-3 pb-3 md:flex-1 md:pb-0">
           <ul className="flex gap-1 overflow-x-auto md:flex-col">
             {NAV_ITEMS.map(({ to, label, Icon }) => (
               <li key={to}>
@@ -50,15 +50,15 @@ export default function AdminLayout() {
 
         <div className="hidden space-y-3 border-t border-zinc-200 p-4 md:block dark:border-zinc-800">
           <p className="text-muted truncate text-xs" title={admin?.email}>
-            Masuk sebagai <span className="font-medium text-zinc-900 dark:text-zinc-100">{admin?.email}</span>
+            Signed in as <span className="font-medium text-zinc-900 dark:text-zinc-100">{admin?.email}</span>
           </p>
           <a href="/" target="_blank" rel="noreferrer" className="text-muted flex items-center gap-2 text-sm hover:text-zinc-900 dark:hover:text-white">
-            <ArrowUpRightIcon className="size-4" /> Lihat situs
+            <ArrowUpRightIcon className="size-4" /> View site
           </a>
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <button type="button" onClick={logout} className="btn btn-outline flex-1 !py-2">
-              <LogOutIcon className="size-4" /> Keluar
+              <LogOutIcon className="size-4" /> Log out
             </button>
           </div>
         </div>

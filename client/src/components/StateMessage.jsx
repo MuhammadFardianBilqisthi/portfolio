@@ -1,7 +1,8 @@
 import { AlertCircleIcon, InboxIcon, RefreshIcon } from './Icons';
 
 // Tampilan untuk kondisi error atau data kosong
-export default function StateMessage({ type = 'empty', title, message, onRetry, children }) {
+// titleAs: tingkat heading judul; pakai 'h1' jika pesan ini satu-satunya isi halaman
+export default function StateMessage({ type = 'empty', title, titleAs: Title = 'h3', message, onRetry, children }) {
   const Icon = type === 'error' ? AlertCircleIcon : InboxIcon;
 
   return (
@@ -15,11 +16,11 @@ export default function StateMessage({ type = 'empty', title, message, onRetry, 
       >
         <Icon className="size-6" />
       </span>
-      <h3 className="text-lg font-semibold">{title}</h3>
+      <Title className="text-lg font-semibold">{title}</Title>
       {message && <p className="text-muted mt-1 max-w-sm text-sm">{message}</p>}
       {onRetry && (
         <button type="button" onClick={onRetry} className="btn btn-outline mt-5">
-          <RefreshIcon className="size-4" /> Coba lagi
+          <RefreshIcon className="size-4" /> Try again
         </button>
       )}
       {children && <div className="mt-5">{children}</div>}

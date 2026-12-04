@@ -9,16 +9,16 @@ import TechBadge from '../components/TechBadge';
 import { ArrowLeftIcon, ArrowUpRightIcon, GithubIcon } from '../components/Icons';
 
 const CASE_STUDY_SECTIONS = [
-  { key: 'problem', label: 'Masalah' },
-  { key: 'solution', label: 'Solusi' },
-  { key: 'role', label: 'Peran saya' },
-  { key: 'result', label: 'Hasil' },
+  { key: 'problem', label: 'Problem' },
+  { key: 'solution', label: 'Solution' },
+  { key: 'role', label: 'My role' },
+  { key: 'result', label: 'Result' },
 ];
 
 // Ukuran dan jarak dibuat sama dengan konten asli agar layout tidak bergeser (CLS) saat data tiba
 function DetailSkeleton() {
   return (
-    <div aria-label="Memuat proyek">
+    <div aria-label="Loading project">
       <div className="max-w-3xl">
         <Skeleton className="h-10 w-2/3 md:h-[60px]" />
         <div className="mt-4 space-y-2">
@@ -49,8 +49,9 @@ export default function ProjectDetailPage() {
   }, [id]);
 
   useEffect(() => {
-    if (project) document.title = `${project.title} — Studi Kasus | ${profile.name}`;
-  }, [project]);
+    if (project) document.title = `${project.title} — Case Study | ${profile.name}`;
+    else if (error) document.title = `${error.status === 404 ? 'Project not found' : 'Failed to load project'} | ${profile.name}`;
+  }, [project, error]);
 
   const caseStudy = CASE_STUDY_SECTIONS.filter((section) => project?.[section.key]);
 
@@ -60,9 +61,9 @@ export default function ProjectDetailPage() {
   } else if (error) {
     content =
       error.status === 404 ? (
-        <StateMessage title="Proyek tidak ditemukan" message="Mungkin proyek ini sudah dihapus atau link-nya salah." />
+        <StateMessage titleAs="h1" title="Project not found" message="This project may have been deleted, or the link is wrong." />
       ) : (
-        <StateMessage type="error" title="Proyek gagal dimuat" message={error.message} onRetry={retry} />
+        <StateMessage type="error" titleAs="h1" title="Failed to load project" message={error.message} onRetry={retry} />
       );
   } else {
     content = (
@@ -70,7 +71,7 @@ export default function ProjectDetailPage() {
         <header className="max-w-3xl">
           <h1 className="text-4xl font-bold text-balance md:text-6xl">{project.title}</h1>
           <p className="text-muted mt-4 text-lg md:text-xl">{project.summary}</p>
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Teknologi">
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
             {project.techStack.map((tech) => (
               <li key={tech}>
                 <TechBadge>{tech}</TechBadge>
@@ -80,12 +81,12 @@ export default function ProjectDetailPage() {
           <div className="mt-8 flex flex-wrap gap-3">
             {project.demoUrl && (
               <a href={project.demoUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
-                Lihat demo <ArrowUpRightIcon className="size-4" />
+                View demo <ArrowUpRightIcon className="size-4" />
               </a>
             )}
             {project.repoUrl && (
               <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn btn-outline">
-                <GithubIcon className="size-4" /> Kode di GitHub
+                <GithubIcon className="size-4" /> Code on GitHub
               </a>
             )}
           </div>
@@ -94,7 +95,7 @@ export default function ProjectDetailPage() {
         {project.imageUrl && (
           <img
             src={project.imageUrl}
-            alt={`Tampilan aplikasi ${project.title}`}
+            alt={`Screenshot of ${project.title}`}
             width="1200"
             height="750"
             fetchPriority="high"
@@ -124,11 +125,11 @@ export default function ProjectDetailPage() {
 
         <Reveal className="card mt-14 flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center md:p-10">
           <div>
-            <h2 className="text-2xl font-semibold">Tertarik dengan cara saya bekerja?</h2>
-            <p className="text-muted mt-1">Saya terbuka untuk posisi Full Stack JavaScript Developer maupun proyek freelance.</p>
+            <h2 className="text-2xl font-semibold">Interested in how I work?</h2>
+            <p className="text-muted mt-1">I'm open to Full Stack JavaScript Developer roles and freelance projects.</p>
           </div>
           <Link to={{ pathname: '/', hash: '#contact' }} className="btn btn-primary shrink-0">
-            Hubungi saya <ArrowUpRightIcon className="size-4" />
+            Contact me <ArrowUpRightIcon className="size-4" />
           </Link>
         </Reveal>
       </article>
@@ -141,7 +142,7 @@ export default function ProjectDetailPage() {
         to={{ pathname: '/', hash: '#projects' }}
         className="text-muted mb-10 inline-flex items-center gap-2 text-sm font-medium transition hover:text-zinc-900 dark:hover:text-white"
       >
-        <ArrowLeftIcon className="size-4" /> Semua proyek
+        <ArrowLeftIcon className="size-4" /> All projects
       </Link>
       {content}
     </div>

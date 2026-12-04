@@ -1,18 +1,18 @@
 const { DataTypes } = require('sequelize');
 
-const optionalUrl = { isUrl: { msg: 'URL tidak valid' } };
+const optionalUrl = { isUrl: { msg: 'Invalid URL' } };
 
 module.exports = (sequelize) =>
   sequelize.define('Project', {
     title: {
       type: DataTypes.STRING,
       allowNull: false,
-      validate: { notNull: { msg: 'Judul wajib diisi' }, notEmpty: { msg: 'Judul wajib diisi' } },
+      validate: { notNull: { msg: 'Title is required' }, notEmpty: { msg: 'Title is required' } },
     },
     summary: {
       type: DataTypes.STRING(300),
       allowNull: false,
-      validate: { notNull: { msg: 'Ringkasan wajib diisi' }, notEmpty: { msg: 'Ringkasan wajib diisi' } },
+      validate: { notNull: { msg: 'Summary is required' }, notEmpty: { msg: 'Summary is required' } },
     },
     description: { type: DataTypes.TEXT },
     techStack: {
@@ -20,10 +20,10 @@ module.exports = (sequelize) =>
       allowNull: false,
       defaultValue: [],
       validate: {
-        notNull: { msg: 'Tech stack minimal berisi satu teknologi' },
+        notNull: { msg: 'Tech stack must contain at least one technology' },
         isNonEmptyList(value) {
           if (!Array.isArray(value) || value.length === 0) {
-            throw new Error('Tech stack minimal berisi satu teknologi');
+            throw new Error('Tech stack must contain at least one technology');
           }
         },
       },

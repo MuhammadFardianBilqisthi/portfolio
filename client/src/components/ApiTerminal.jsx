@@ -67,9 +67,9 @@ export default function ApiTerminal({ projects, loading, error, durationMs }) {
   let output = null;
   if (isDone) {
     if (loading) {
-      output = <p className="mt-3 text-zinc-400">menunggu respons…</p>;
+      output = <p className="mt-3 text-zinc-400">waiting for response…</p>;
     } else if (error) {
-      output = <p className="mt-3 text-red-400">curl: gagal terhubung ke server ({error.message})</p>;
+      output = <p className="mt-3 text-red-400">curl: failed to connect to server ({error.message})</p>;
     } else {
       output = (
         <>
@@ -94,7 +94,7 @@ export default function ApiTerminal({ projects, loading, error, durationMs }) {
           <span className="size-3 rounded-full bg-zinc-700" />
           <span className="size-3 rounded-full bg-zinc-700" />
         </span>
-        <figcaption className="ml-2 truncate text-xs text-zinc-400">GET /projects · data langsung dari API saya</figcaption>
+        <figcaption className="ml-2 truncate text-xs text-zinc-400">GET /projects · live data from my API</figcaption>
       </div>
       <div className="min-h-[19rem] p-4 sm:p-5">
         <p className="break-all">

@@ -1,6 +1,8 @@
+import { useRef } from 'react';
 import { Link } from 'react-router';
 import { profile } from '../../data/profile';
 import ApiTerminal from '../ApiTerminal';
+import HeroBackground from '../HeroBackground';
 import SocialLinks from '../SocialLinks';
 import { ArrowUpRightIcon, DownloadIcon, MapPinIcon } from '../Icons';
 
@@ -10,8 +12,11 @@ const FADE_UP = 'motion-safe:animate-fade-up';
 const delay = (order) => ({ animationDelay: `${order * 80}ms` });
 
 export default function Hero({ projects }) {
+  const sectionRef = useRef(null);
+
   return (
-    <section aria-labelledby="hero-title" className="pt-28 pb-16 md:pt-36 md:pb-24">
+    <section ref={sectionRef} aria-labelledby="hero-title" className="relative isolate overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
+      <HeroBackground pointerTargetRef={sectionRef} />
       <div className="container-page grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-14">
         <div>
           {profile.openToWork && (
@@ -28,7 +33,7 @@ export default function Hero({ projects }) {
           )}
 
           <h1 id="hero-title" style={delay(1)} className={`${FADE_UP} text-5xl leading-[0.95] font-extrabold sm:text-6xl lg:text-7xl`}>
-            {profile.name}
+            {profile.greeting}
           </h1>
 
           <p style={delay(2)} className={`${FADE_UP} font-heading mt-4 text-2xl font-semibold text-accent-600 md:text-3xl dark:text-accent-400`}>
@@ -41,10 +46,10 @@ export default function Hero({ projects }) {
 
           <div style={delay(4)} className={`${FADE_UP} mt-9 flex flex-col gap-3 sm:flex-row`}>
             <Link to={{ pathname: '/', hash: '#contact' }} className="btn btn-primary !px-7 !py-3.5 text-base">
-              Hubungi Saya <ArrowUpRightIcon className="size-4" />
+              Contact Me <ArrowUpRightIcon className="size-4" />
             </Link>
             <a href={profile.cvUrl} download={profile.cvFileName} className="btn btn-outline !px-7 !py-3.5 text-base">
-              <DownloadIcon className="size-4" /> Unduh CV
+              <DownloadIcon className="size-4" /> Download CV
             </a>
           </div>
 

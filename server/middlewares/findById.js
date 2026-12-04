@@ -5,7 +5,7 @@ module.exports = (Model, label) => async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     const record = Number.isInteger(id) && id > 0 ? await Model.findByPk(id) : null;
-    if (!record) throw new HttpError(404, `${label} tidak ditemukan`);
+    if (!record) throw new HttpError(404, `${label} not found`);
     req.record = record;
     next();
   } catch (error) {

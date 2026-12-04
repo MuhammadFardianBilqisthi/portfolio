@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Modal from './Modal';
 
-export default function ConfirmDialog({ open, title, message, confirmLabel = 'Hapus', onConfirm, onClose }) {
+export default function ConfirmDialog({ open, title, message, confirmLabel = 'Delete', onConfirm, onClose }) {
   const [isWorking, setIsWorking] = useState(false);
 
   const handleConfirm = async () => {
@@ -18,7 +18,7 @@ export default function ConfirmDialog({ open, title, message, confirmLabel = 'Ha
       <p className="text-muted">{message}</p>
       <div className="mt-6 flex justify-end gap-3">
         <button type="button" onClick={onClose} className="btn btn-outline">
-          Batal
+          Cancel
         </button>
         <button
           type="button"
@@ -26,7 +26,7 @@ export default function ConfirmDialog({ open, title, message, confirmLabel = 'Ha
           disabled={isWorking}
           className="btn bg-red-600 text-white hover:bg-red-700"
         >
-          {isWorking ? 'Menghapus...' : confirmLabel}
+          {isWorking ? 'Deleting...' : confirmLabel}
         </button>
       </div>
     </Modal>

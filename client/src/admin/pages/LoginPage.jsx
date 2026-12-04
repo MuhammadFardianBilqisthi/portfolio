@@ -21,7 +21,7 @@ export default function LoginPage() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (!values.email || !values.password) {
-      setErrorMessage('Email dan password wajib diisi');
+      setErrorMessage('Email and password are required');
       return;
     }
 
@@ -40,13 +40,13 @@ export default function LoginPage() {
     <main id="main" className="relative isolate grid min-h-screen place-items-center px-5 py-12">
       <div className="w-full max-w-sm">
         <Link to="/" className="text-muted mb-6 inline-flex items-center gap-2 text-sm hover:text-zinc-900 dark:hover:text-white">
-          <ArrowLeftIcon className="size-4" /> Kembali ke situs
+          <ArrowLeftIcon className="size-4" /> Back to site
         </Link>
 
         <form onSubmit={handleSubmit} noValidate className="card space-y-5 p-7 shadow-xl shadow-zinc-900/5">
           <div>
-            <h1 className="text-2xl font-bold">Masuk Admin</h1>
-            <p className="text-muted mt-1 text-sm">Kelola proyek, skills, dan pesan masuk.</p>
+            <h1 className="text-2xl font-bold">Admin Login</h1>
+            <p className="text-muted mt-1 text-sm">Manage projects, skills, and incoming messages.</p>
           </div>
 
           {errorMessage && (
@@ -59,7 +59,7 @@ export default function LoginPage() {
           <FormField label="Password" name="password" type="password" autoComplete="current-password" value={values.password} onChange={handleChange} />
 
           <button type="submit" disabled={isSubmitting} className="btn btn-primary w-full !py-3">
-            {isSubmitting ? 'Memeriksa...' : 'Masuk'}
+            {isSubmitting ? 'Checking...' : 'Log in'}
           </button>
         </form>
       </div>

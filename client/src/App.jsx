@@ -13,7 +13,7 @@ const AdminApp = lazy(() => import('./admin/AdminApp'));
 
 function FullPageSpinner() {
   return (
-    <div className="grid min-h-screen place-items-center" role="status" aria-label="Memuat">
+    <div className="grid min-h-screen place-items-center" role="status" aria-label="Loading">
       <span className="size-8 animate-spin rounded-full border-4 border-zinc-200 border-t-accent-600 dark:border-zinc-800" />
     </div>
   );

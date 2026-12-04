@@ -10,7 +10,7 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       className="grid size-10 place-items-center overflow-hidden rounded-full border border-zinc-200 transition hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
     >
       <AnimatePresence mode="wait" initial={false}>

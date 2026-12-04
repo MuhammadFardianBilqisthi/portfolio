@@ -8,11 +8,11 @@ const rateLimit = require('../middlewares/rateLimit');
 const messageLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
   max: 5,
-  message: 'Terlalu banyak pesan terkirim, coba lagi nanti',
+  message: 'Too many messages sent, please try again later',
 });
 
 router.post('/', messageLimiter, controller.create);
 router.get('/', authenticate, controller.getAll);
-router.delete('/:id', authenticate, findById(Message, 'Pesan'), controller.remove);
+router.delete('/:id', authenticate, findById(Message, 'Message'), controller.remove);
 
 module.exports = router;

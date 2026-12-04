@@ -7,14 +7,14 @@ module.exports = (sequelize) => {
     name: {
       type: DataTypes.STRING,
       allowNull: false,
-      validate: { notNull: { msg: 'Nama skill wajib diisi' }, notEmpty: { msg: 'Nama skill wajib diisi' } },
+      validate: { notNull: { msg: 'Skill name is required' }, notEmpty: { msg: 'Skill name is required' } },
     },
     category: {
       type: DataTypes.STRING,
       allowNull: false,
       validate: {
-        notNull: { msg: 'Kategori wajib diisi' },
-        isIn: { args: [SKILL_CATEGORIES], msg: `Kategori harus salah satu dari: ${SKILL_CATEGORIES.join(', ')}` },
+        notNull: { msg: 'Category is required' },
+        isIn: { args: [SKILL_CATEGORIES], msg: `Category must be one of: ${SKILL_CATEGORIES.join(', ')}` },
       },
     },
     // Slug ikon dari simpleicons.org, contoh: "react", "nodedotjs"

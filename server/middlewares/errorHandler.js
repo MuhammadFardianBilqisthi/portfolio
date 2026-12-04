@@ -1,7 +1,7 @@
 const HttpError = require('../utils/httpError');
 
 function notFound(req, res, next) {
-  next(new HttpError(404, `Endpoint ${req.method} ${req.originalUrl} tidak ditemukan`));
+  next(new HttpError(404, `Endpoint ${req.method} ${req.originalUrl} not found`));
 }
 
 // Semua error dikirim dengan format: { error: { message, details? } }
@@ -13,24 +13,24 @@ function errorHandler(err, req, res, next) {
 
   if (err.name === 'SequelizeValidationError') {
     status = 400;
-    message = 'Data tidak valid';
+    message = 'Invalid data';
     details = err.errors.map((e) => ({ field: e.path, message: e.message }));
   } else if (err.name === 'SequelizeUniqueConstraintError') {
     status = 409;
-    message = 'Data sudah ada';
+    message = 'Data already exists';
     details = err.errors.map((e) => ({ field: e.path, message: e.message }));
   } else if (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError') {
     status = 401;
-    message = 'Sesi tidak valid atau sudah berakhir, silakan login ulang';
+    message = 'Invalid or expired session, please log in again';
   } else if (err.type === 'entity.parse.failed') {
     status = 400;
-    message = 'Format JSON tidak valid';
+    message = 'Invalid JSON format';
   }
 
   if (status >= 500) {
     console.error(err);
     // Detail error server tidak dibocorkan ke client di production
-    if (process.env.NODE_ENV === 'production') message = 'Terjadi kesalahan pada server';
+    if (process.env.NODE_ENV === 'production') message = 'Internal server error';
   }
 
   res.status(status).json({ error: { message, ...(details && { details }) } });

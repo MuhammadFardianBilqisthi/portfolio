@@ -48,7 +48,7 @@ test('POST /auth/login menolak body kosong dan password salah', async () => {
 
   const wrong = await request('POST', '/auth/login', { body: { email: 'admin@test.com', password: 'salah' } });
   assert.equal(wrong.status, 401);
-  assert.equal(wrong.body.error.message, 'Email atau password salah');
+  assert.equal(wrong.body.error.message, 'Invalid email or password');
 });
 
 test('POST /auth/login berhasil (email tidak peka huruf besar) dan tidak mengirim hash password', async () => {
@@ -101,7 +101,7 @@ test('CRUD proyek: buat, baca, ubah, hapus', async () => {
 test('GET /projects/:id membalas 404 untuk id yang tidak valid', async () => {
   const res = await request('GET', '/projects/abc');
   assert.equal(res.status, 404);
-  assert.equal(res.body.error.message, 'Proyek tidak ditemukan');
+  assert.equal(res.body.error.message, 'Project not found');
 });
 
 test('POST /skills memvalidasi kategori', async () => {
@@ -136,5 +136,5 @@ test('format error konsisten untuk endpoint tidak dikenal dan JSON rusak', async
 
   const badJson = await request('POST', '/auth/login', { rawBody: '{rusak' });
   assert.equal(badJson.status, 400);
-  assert.equal(badJson.body.error.message, 'Format JSON tidak valid');
+  assert.equal(badJson.body.error.message, 'Invalid JSON format');
 });

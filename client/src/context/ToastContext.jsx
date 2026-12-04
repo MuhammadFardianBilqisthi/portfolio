@@ -47,7 +47,7 @@ export function ToastProvider({ children }) {
                   type="button"
                   onClick={() => dismissToast(toast.id)}
                   className="text-muted rounded-md hover:text-zinc-900 dark:hover:text-white"
-                  aria-label="Tutup notifikasi"
+                  aria-label="Dismiss notification"
                 >
                   <XIcon className="size-4" />
                 </button>

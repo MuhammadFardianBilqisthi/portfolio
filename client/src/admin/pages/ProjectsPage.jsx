@@ -30,7 +30,7 @@ export default function ProjectsPage() {
       } else {
         await request(`/projects/${editingProject.id}`, { method: 'PUT', body: payload });
       }
-      showToast(isNew ? 'Proyek ditambahkan' : 'Perubahan disimpan');
+      showToast(isNew ? 'Project added' : 'Changes saved');
       setEditingProject(null);
       reload();
     } catch (err) {
@@ -42,7 +42,7 @@ export default function ProjectsPage() {
   const handleDelete = async () => {
     try {
       await request(`/projects/${deletingProject.id}`, { method: 'DELETE' });
-      showToast(`"${deletingProject.title}" dihapus`);
+      showToast(`"${deletingProject.title}" deleted`);
       setDeletingProject(null);
       reload();
     } catch (err) {
@@ -54,12 +54,12 @@ export default function ProjectsPage() {
   if (loading) {
     content = <ListSkeleton />;
   } else if (error) {
-    content = <StateMessage type="error" title="Proyek gagal dimuat" message={error.message} onRetry={reload} />;
+    content = <StateMessage type="error" title="Failed to load projects" message={error.message} onRetry={reload} />;
   } else if (projects.length === 0) {
     content = (
-      <StateMessage title="Belum ada proyek" message="Tambahkan proyek pertama untuk ditampilkan di portofolio.">
+      <StateMessage title="No projects yet" message="Add your first project to show it on the portfolio.">
         <button type="button" onClick={openNewForm} className="btn btn-primary">
-          <PlusIcon className="size-4" /> Tambah proyek
+          <PlusIcon className="size-4" /> Add project
         </button>
       </StateMessage>
     );
@@ -80,21 +80,21 @@ export default function ProjectsPage() {
                 ))}
               </div>
             </div>
-            <span className="text-muted hidden text-xs whitespace-nowrap md:inline">Urutan {project.displayOrder}</span>
+            <span className="text-muted hidden text-xs whitespace-nowrap md:inline">Order {project.displayOrder}</span>
             <div className="flex">
               <Link
                 to={`/projects/${project.id}`}
                 target="_blank"
-                aria-label={`Lihat ${project.title} di situs`}
-                title="Lihat di situs"
+                aria-label={`View ${project.title} on site`}
+                title="View on site"
                 className="text-muted hidden size-9 place-items-center rounded-full hover:bg-zinc-100 hover:text-zinc-900 sm:grid dark:hover:bg-zinc-800 dark:hover:text-white"
               >
                 <ArrowUpRightIcon className="size-4" />
               </Link>
-              <IconButton label={`Ubah ${project.title}`} onClick={() => setEditingProject(project)}>
+              <IconButton label={`Edit ${project.title}`} onClick={() => setEditingProject(project)}>
                 <PencilIcon className="size-4" />
               </IconButton>
-              <IconButton label={`Hapus ${project.title}`} variant="danger" onClick={() => setDeletingProject(project)}>
+              <IconButton label={`Delete ${project.title}`} variant="danger" onClick={() => setDeletingProject(project)}>
                 <TrashIcon className="size-4" />
               </IconButton>
             </div>
@@ -107,26 +107,26 @@ export default function ProjectsPage() {
   return (
     <>
       <AdminPageHeader
-        title="Proyek"
-        description="Urutan tampil terkecil muncul paling awal di halaman publik."
+        title="Projects"
+        description="Lowest display order appears first on the public page."
         action={
           projects.length > 0 && (
             <button type="button" onClick={openNewForm} className="btn btn-primary">
-              <PlusIcon className="size-4" /> Tambah proyek
+              <PlusIcon className="size-4" /> Add project
             </button>
           )
         }
       />
       {content}
 
-      <Modal open={Boolean(editingProject)} onClose={() => setEditingProject(null)} title={isNew ? 'Tambah proyek' : 'Ubah proyek'}>
+      <Modal open={Boolean(editingProject)} onClose={() => setEditingProject(null)} title={isNew ? 'Add project' : 'Edit project'}>
         <ProjectForm project={editingProject || {}} onSubmit={handleSave} onCancel={() => setEditingProject(null)} />
       </Modal>
 
       <ConfirmDialog
         open={Boolean(deletingProject)}
-        title="Hapus proyek?"
-        message={`"${deletingProject?.title}" akan dihapus permanen dan tidak bisa dikembalikan.`}
+        title="Delete project?"
+        message={`"${deletingProject?.title}" will be permanently deleted and cannot be restored.`}
         onConfirm={handleDelete}
         onClose={() => setDeletingProject(null)}
       />

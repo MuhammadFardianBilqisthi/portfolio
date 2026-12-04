@@ -4,7 +4,7 @@ const controller = require('../controllers/projectController');
 const authenticate = require('../middlewares/authenticate');
 const findById = require('../middlewares/findById');
 
-const findProject = findById(Project, 'Proyek');
+const findProject = findById(Project, 'Project');
 
 router.get('/', controller.getAll);
 router.get('/:id', findProject, controller.getOne);

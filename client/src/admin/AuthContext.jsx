@@ -47,7 +47,7 @@ export function AuthProvider({ children }) {
       } catch (error) {
         if (error.status === 401) {
           logout();
-          showToast('Sesi berakhir, silakan login ulang.', 'error');
+          showToast('Session expired, please log in again.', 'error');
         }
         throw error;
       }

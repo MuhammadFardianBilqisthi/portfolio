@@ -25,7 +25,7 @@ export default function SkillForm({ skill, onSubmit, onCancel }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (!values.name.trim()) {
-      setErrors({ name: 'Nama skill wajib diisi' });
+      setErrors({ name: 'Skill name is required' });
       return;
     }
 
@@ -40,27 +40,27 @@ export default function SkillForm({ skill, onSubmit, onCancel }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      <FormField label="Nama" name="name" value={values.name} onChange={handleChange} error={errors.name} placeholder="Contoh: React" />
+      <FormField label="Name" name="name" value={values.name} onChange={handleChange} error={errors.name} placeholder="e.g. React" />
       <div className="grid gap-5 sm:grid-cols-2">
-        <FormField as="select" label="Kategori" name="category" value={values.category} onChange={handleChange} error={errors.category}>
+        <FormField as="select" label="Category" name="category" value={values.category} onChange={handleChange} error={errors.category}>
           {SKILL_CATEGORIES.map((category) => (
             <option key={category.value} value={category.value}>
               {category.label}
             </option>
           ))}
         </FormField>
-        <FormField label="Urutan tampil" name="displayOrder" type="number" min="0" value={values.displayOrder} onChange={handleChange} error={errors.displayOrder} />
+        <FormField label="Display order" name="displayOrder" type="number" min="0" value={values.displayOrder} onChange={handleChange} error={errors.displayOrder} />
       </div>
       <div className="flex items-end gap-3">
         <div className="flex-1">
           <FormField
-            label="Slug ikon"
+            label="Icon slug"
             name="icon"
             value={values.icon}
             onChange={handleChange}
             error={errors.icon}
             placeholder="react"
-            hint="Cari slug di simpleicons.org, contoh: nodedotjs, postgresql"
+            hint="Find the slug on simpleicons.org, e.g. nodedotjs, postgresql"
           />
         </div>
         {/* Pratinjau ikon; disejajarkan dengan input, bukan dengan teks petunjuk */}
@@ -71,10 +71,10 @@ export default function SkillForm({ skill, onSubmit, onCancel }) {
 
       <div className="flex justify-end gap-3 border-t border-zinc-200 pt-5 dark:border-zinc-800">
         <button type="button" onClick={onCancel} className="btn btn-outline">
-          Batal
+          Cancel
         </button>
         <button type="submit" disabled={isSaving} className="btn btn-primary">
-          {isSaving ? 'Menyimpan...' : 'Simpan'}
+          {isSaving ? 'Saving...' : 'Save'}
         </button>
       </div>
     </form>

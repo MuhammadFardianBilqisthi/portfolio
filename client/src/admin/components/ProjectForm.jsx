@@ -20,10 +20,10 @@ function toFormValues(project) {
 }
 
 const CASE_STUDY_FIELDS = [
-  { name: 'problem', label: 'Masalah', placeholder: 'Masalah apa yang diselesaikan proyek ini?' },
-  { name: 'solution', label: 'Solusi', placeholder: 'Bagaimana aplikasi menyelesaikannya?' },
-  { name: 'role', label: 'Peran saya', placeholder: 'Bagian apa yang kamu kerjakan sendiri?' },
-  { name: 'result', label: 'Hasil', placeholder: 'Dampak atau hasil yang bisa diukur' },
+  { name: 'problem', label: 'Problem', placeholder: 'What problem does this project solve?' },
+  { name: 'solution', label: 'Solution', placeholder: 'How does the app solve it?' },
+  { name: 'role', label: 'My role', placeholder: 'Which parts did you build yourself?' },
+  { name: 'result', label: 'Result', placeholder: 'Measurable impact or outcome' },
 ];
 
 export default function ProjectForm({ project, onSubmit, onCancel }) {
@@ -42,9 +42,9 @@ export default function ProjectForm({ project, onSubmit, onCancel }) {
     };
 
     const clientErrors = {};
-    if (!payload.title.trim()) clientErrors.title = 'Judul wajib diisi';
-    if (!payload.summary.trim()) clientErrors.summary = 'Ringkasan wajib diisi';
-    if (payload.techStack.length === 0) clientErrors.techStack = 'Isi minimal satu teknologi';
+    if (!payload.title.trim()) clientErrors.title = 'Title is required';
+    if (!payload.summary.trim()) clientErrors.summary = 'Summary is required';
+    if (payload.techStack.length === 0) clientErrors.techStack = 'Add at least one technology';
     setErrors(clientErrors);
     if (Object.keys(clientErrors).length > 0) return;
 
@@ -60,41 +60,41 @@ export default function ProjectForm({ project, onSubmit, onCancel }) {
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-[1fr_120px]">
-        <FormField label="Judul" name="title" value={values.title} onChange={handleChange} error={errors.title} />
-        <FormField label="Urutan tampil" name="displayOrder" type="number" min="0" value={values.displayOrder} onChange={handleChange} error={errors.displayOrder} />
+        <FormField label="Title" name="title" value={values.title} onChange={handleChange} error={errors.title} />
+        <FormField label="Display order" name="displayOrder" type="number" min="0" value={values.displayOrder} onChange={handleChange} error={errors.displayOrder} />
       </div>
-      <FormField label="Ringkasan (tampil di kartu)" name="summary" maxLength={300} value={values.summary} onChange={handleChange} error={errors.summary} />
-      <FormField as="textarea" rows={3} label="Deskripsi" name="description" value={values.description} onChange={handleChange} error={errors.description} />
+      <FormField label="Summary (shown on card)" name="summary" maxLength={300} value={values.summary} onChange={handleChange} error={errors.summary} />
+      <FormField as="textarea" rows={3} label="Description" name="description" value={values.description} onChange={handleChange} error={errors.description} />
       <FormField
         label="Tech stack"
         name="techStack"
         value={values.techStack}
         onChange={handleChange}
         error={errors.techStack}
-        hint="Pisahkan dengan koma, contoh: React, Node.js, PostgreSQL"
+        hint="Separate with commas, e.g. React, Node.js, PostgreSQL"
       />
 
       <div>
         <FormField
-          label="Gambar"
+          label="Image"
           name="imageUrl"
           value={values.imageUrl}
           onChange={handleChange}
           error={errors.imageUrl}
-          hint="Path file di client/public (contoh: /images/projects/app.webp) atau URL lengkap"
+          hint="File path in client/public (e.g. /images/projects/app.webp) or a full URL"
         />
         {values.imageUrl && (
-          <img src={values.imageUrl} alt="Pratinjau gambar" className="mt-3 aspect-[16/10] w-48 rounded-lg border border-zinc-200 object-cover dark:border-zinc-700" />
+          <img src={values.imageUrl} alt="Image preview" className="mt-3 aspect-[16/10] w-48 rounded-lg border border-zinc-200 object-cover dark:border-zinc-700" />
         )}
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <FormField label="Link demo" name="demoUrl" type="url" placeholder="https://" value={values.demoUrl} onChange={handleChange} error={errors.demoUrl} />
-        <FormField label="Link repo" name="repoUrl" type="url" placeholder="https://github.com/..." value={values.repoUrl} onChange={handleChange} error={errors.repoUrl} />
+        <FormField label="Demo link" name="demoUrl" type="url" placeholder="https://" value={values.demoUrl} onChange={handleChange} error={errors.demoUrl} />
+        <FormField label="Repo link" name="repoUrl" type="url" placeholder="https://github.com/..." value={values.repoUrl} onChange={handleChange} error={errors.repoUrl} />
       </div>
 
       <fieldset className="space-y-5 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
-        <legend className="px-2 text-sm font-semibold">Studi kasus</legend>
+        <legend className="px-2 text-sm font-semibold">Case study</legend>
         {CASE_STUDY_FIELDS.map((field) => (
           <FormField
             key={field.name}
@@ -112,10 +112,10 @@ export default function ProjectForm({ project, onSubmit, onCancel }) {
 
       <div className="flex justify-end gap-3 border-t border-zinc-200 pt-5 dark:border-zinc-800">
         <button type="button" onClick={onCancel} className="btn btn-outline">
-          Batal
+          Cancel
         </button>
         <button type="submit" disabled={isSaving} className="btn btn-primary">
-          {isSaving ? 'Menyimpan...' : 'Simpan'}
+          {isSaving ? 'Saving...' : 'Save'}
         </button>
       </div>
     </form>
